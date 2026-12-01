@@ -35,6 +35,11 @@ fi
 # Update state file (for WezTerm/Neovim)
 echo "$NEW" > "$STATE_FILE"
 
+# Everything below is Linux specific (GTK / gsettings)
+if [ "$(uname)" = "Darwin" ]; then
+    exit 0
+fi
+
 # Update GTK 3.0 and 4.0 settings.ini files
 # This is useful for snap apps like slack and chromium. But the apps require a restart
 # to take into account the new values
