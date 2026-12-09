@@ -133,7 +133,10 @@ improvedGitDiff() {
         # Make the file paths relative to the current directory so that the command can be used from nested directories in the repo
         # Also apply sed 's/[()]/\\\\&/g' to escape all ( and ) in paths (this is useful in the front end of my monorepo with directories like `routes/(apps)`
         local git_root=$(git rev-parse --show-toplevel)
-        local converted=$(echo "$selection" | while IFS= read -r f; do realpath --relative-to="$PWD" "$git_root/$f"; done | sed 's/[()]/\\\\&/g' | tr '\n' ' ')
+        # macOS ships BSD realpath which doesn't support --relative-to, use GNU coreutils' grealpath when available
+        local realpath_cmd=realpath
+        command -v grealpath >/dev/null 2>&1 && realpath_cmd=grealpath
+        local converted=$(echo "$selection" | while IFS= read -r f; do "$realpath_cmd" --relative-to="$PWD" "$git_root/$f"; done | sed 's/[()]/\\\\&/g' | tr '\n' ' ')
 
         # TODO find a way to move the cursor to the begining of the line (probably with zle, but that implies registering the function as a ZLE widget)
         print -z -- " ${converted% }"
