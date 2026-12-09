@@ -88,6 +88,7 @@ local serversToInstall = {
     "docker_language_server",
     "dockerls",
     "eslint",
+    "gopls",
     "harper_ls", -- General grammar check
     "html",
     -- "basedpyright",
@@ -134,6 +135,29 @@ for _, server in ipairs(serversToInstall) do
 
     if server == "terraformls" then
         opts.filetypes = { "tf", "terraform" }
+    end
+
+    if server == "gopls" then
+        opts.settings = {
+            gopls = {
+                staticcheck = true,
+                usePlaceholders = false,
+                completeUnimported = true,
+                analyses = {
+                    unusedparams = true,
+                    shadow = true,
+                    nilness = true,
+                    unusedwrite = true,
+                },
+                -- Avoid crawling irrelevant directories in large monorepos
+                directoryFilters = { "-**/node_modules", "-**/.git", "-**/vendor" },
+                hints = {
+                    parameterNames = true,
+                    assignVariableTypes = true,
+                    compositeLiteralFields = true,
+                },
+            },
+        }
     end
 
     if server == "harper_ls" then
