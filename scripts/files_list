@@ -2,33 +2,13 @@
 # - Comments starting with # and empty lines are not processed
 # - The script supports individual files and whole directories
 
-Xmodmap
 bash_aliases
-bin/browse
-bin/changeVolume
-bin/devcontainer
-bin/monitor-battery
-bin/dmenu-i3-window-jumper.sh
-bin/i3-lock-suspend
-bin/mm
-bin/rofi-calc
-bin/timer
-bin/toggle_theme
 config/btop/btop.conf
-config/dunst
-config/espanso
-config/git
-config/i3
 config/nvim/after
 config/nvim/ftdetect
 config/nvim/init.lua
 config/nvim/lazy-lock.json
 config/nvim/lua
 config/nvim/spell
-config/polybar
-config/systemd/user/monitor_battery.service
-config/systemd/user/monitor_battery.timer
-config/redshift
-config/rofi
 config/wezterm
 zshrc
