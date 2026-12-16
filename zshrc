@@ -272,4 +272,20 @@ if command -v mise >/dev/null 2>&1; then
 fi
 # }}}
 
+# Wezterm workspace domains completion {{{
+    # Complete `wezterm connect ws:<tab>` with the Datadog workspace domains
+    # defined in config/wezterm/datadog.lua (from the `Host workspace-<name>`
+    # aliases written by the workspaces CLI). Must come after oh-my-zsh, whose
+    # compinit would reset this compdef.
+    _wezterm_with_workspaces() {
+        if [[ $words[2] == connect && $PREFIX != -* ]] && (( CURRENT == 3 )); then
+            local -a domains
+            domains=(${(f)"$(sed -n 's/^Host workspace-\([^ ]*\).*/ws:\1/p' ~/.ssh/workspaces/*.config(N) /dev/null)"})
+            compadd -X 'workspace domains' -a domains && return
+        fi
+        _wezterm "$@"
+    }
+    compdef _wezterm_with_workspaces wezterm
+# }}}
+#
 export MOCHA_COLORS=true
