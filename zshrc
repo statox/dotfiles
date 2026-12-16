@@ -141,7 +141,7 @@ zstyle ':omz:plugins:nvm' lazy-cmd git nvim terraform uv
     export EDITOR=$VISUAL
 
     # User configuration
-    export PATH="/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games"
+    export PATH="/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:$PATH"
     export MANPATH="/usr/local/man:$MANPATH"
 
     # local bin
