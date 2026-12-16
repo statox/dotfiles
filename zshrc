@@ -1,6 +1,89 @@
 #~/.zshrc
 # vim:fdm=marker
 
+# DD setup {{{
+# laptop-setup.sh installs in local path
+export PATH="$HOME/.local/bin:$PATH"
+
+# dogbrew shell-hooks: if you don't want this to be called, comment it out and dogbrew will honour that on subsequent updates.  See also the more dangerous `dogbrew self setup --disable-shell-hooks`.
+[ -f "/opt/dogbrew/share/etc/dogbrew/init.zsh" ] && . "/opt/dogbrew/share/etc/dogbrew/init.zsh"
+# BEGIN ANSIBLE MANAGED BLOCK
+# Load homebrew shell variables
+# Setup generated this fragment. In nested Brew, let brew decide using its original PATH.
+if [[ -n ${HOMEBREW_BREW_FILE:-} && -n ${HOMEBREW_PATH:-} ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+elif [[ "${PATH-}:" != "/opt/homebrew/bin:/opt/homebrew/sbin:"* ]]; then
+  export HOMEBREW_PREFIX="/opt/homebrew";
+  export HOMEBREW_CELLAR="/opt/homebrew/Cellar";
+  export HOMEBREW_REPOSITORY="/opt/homebrew";
+  fpath[1,0]="/opt/homebrew/share/zsh/site-functions";
+  export FPATH;
+  export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}";
+  [ -z "${MANPATH-}" ] || { export MANPATH="${MANPATH%"${MANPATH##*[!:]}"}"; export MANPATH=":${MANPATH#"${MANPATH%%[!:]*}"}"; };
+  export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}";
+fi
+
+# Force certain more-secure behaviours from homebrew
+export HOMEBREW_NO_INSECURE_REDIRECT=1
+export HOMEBREW_CASK_OPTS=--require-sha
+export HOMEBREW_DIR=/opt/homebrew
+export HOMEBREW_BIN=/opt/homebrew/bin
+
+# Load python shims. --no-rehash skips the shim-directory rescan that
+# pyenv otherwise runs on every shell startup (a noticeable per-shell
+# cost); shims are still added to PATH. Run `pyenv rehash` manually after
+# installing a package that adds a new executable (e.g. a pip console
+# script).
+eval "$(pyenv init - --no-rehash)"
+
+# Load ruby shims. --no-rehash for the same reason; run `rbenv rehash`
+# after installing a gem that adds an executable.
+eval "$(rbenv init - --no-rehash)"
+
+# Load direnv hook
+eval "$(direnv hook zsh)"
+
+# Load git-dd completions for zsh
+autoload -Uz _git_dd
+
+# Prefer GNU binaries to Macintosh binaries.
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+
+# Add datadog devtools binaries to the PATH
+export PATH="$HOME/dd/devtools/bin:$PATH"
+
+# Point GOPATH to our go sources
+export GOPATH="$HOME/go"
+
+# Add binaries that are go install-ed to PATH
+export PATH="$GOPATH/bin:$PATH"
+
+# Point DATADOG_ROOT to where Datadog repositories are cloned
+export DATADOG_ROOT="$HOME/dd"
+
+# store key in the login keychain instead of aws-vault managing a hidden keychain
+export AWS_VAULT_KEYCHAIN_NAME=login
+
+# tweak session times so you don't have to re-enter passwords every 5min
+export AWS_SESSION_TTL=24h
+export AWS_ASSUME_ROLE_TTL=1h
+
+# Helm switch from storing objects in kubernetes configmaps to
+# secrets by default, but we still use the old default.
+export HELM_DRIVER=configmap
+
+# Go 1.16+ sets GO111MODULE to off by default with the intention to
+# remove it in Go 1.18, which breaks projects using the dep tool.
+# https://blog.golang.org/go116-module-changes
+export GO111MODULE=auto
+# Configure Go to pull go.ddbuild.io packages.
+export GONOSUMDB=github.com/DataDog,go.ddbuild.io
+export GOPRIVATE=
+export GOPROXY="https://depot-read-api-go.us1.ddbuild.io/magicmirror/magicmirror/@current/|https://depot-read-api-go.us1.ddbuild.io/magicmirror/magicmirror/@current/|https://depot-read-api-go.us1.ddbuild.io/magicmirror/testing/@current/"
+# END ANSIBLE MANAGED BLOCK
+# }}}
+
+
 # Python alias {{{
     # Hacky hack: By default on Ubuntu `python` is not available but `python3` is.
     # The `python` command is needed by git-prompt plugin
