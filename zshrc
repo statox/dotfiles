@@ -263,8 +263,8 @@ RPROMPT=$RPROMPT"\
 # }}}
 # Claude Conde Devcontainer setup {{{
     # See https://github.com/statox/claude-devcontainer
-    export CLAUDE_DEVCONTAINER_HOME="$HOME/.claude_devcontainer"
-    source "$CLAUDE_DEVCONTAINER_HOME/shell-init.sh"
+    # export CLAUDE_DEVCONTAINER_HOME="$HOME/.claude_devcontainer"
+    # source "$CLAUDE_DEVCONTAINER_HOME/shell-init.sh"
 # }}}
 # Mise-en-place setup {{{
 if command -v mise >/dev/null 2>&1; then
