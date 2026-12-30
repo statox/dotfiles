@@ -76,23 +76,11 @@ local plugins = {
     -- evaluating new terminal emulators
     { "nvim-tree/nvim-web-devicons" },
 
-    -- danilamihailov/beacon.nvim: Highlight cursor when it moves
+    -- sphamba/smear-cursor.nvim: Animate the cursor with a smear effect
+    -- Toggle with :SmearCursorToggle
     {
-        "danilamihailov/beacon.nvim",
-        opts = {
-            enabled = function()
-                local disabled_ft = { "neo-tree", "help" }
-                for _, ft in ipairs(disabled_ft) do
-                    if vim.bo.ft == ft then
-                        return false
-                    end
-                end
-                return true
-            end,
-            width = 20,
-            min_jump = 1,
-            highlight = { bg = "red", ctermbg = 9 },
-        },
+        "sphamba/smear-cursor.nvim",
+        opts = {},
     },
 
     -- statox/vim-compare-lines: Compare lines easily
